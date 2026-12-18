@@ -18,6 +18,7 @@ Skills are then available as `/ucgmsim:<skill>`.
 | Skill | Purpose |
 | --- | --- |
 | `release` | Cut a GitHub release (and trigger the PyPI publish) for a ucgmsim repo, with release notes in the house style. |
+| `cost-realisations` | Core-hour cost (central and cautious) of a batch of SW4 or EMOD3D realisations on Cascade, Mahuika, RCH or MareNostrum 5, conditioned on the flow.cylc; also job shapes, walltimes, request lints and a queue-based campaign duration. |
 
 ## Adding a skill
 
