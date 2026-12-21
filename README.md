@@ -19,6 +19,7 @@ Skills are then available as `/ucgmsim:<skill>`.
 | --- | --- |
 | `release` | Cut a GitHub release (and trigger the PyPI publish) for a ucgmsim repo, with release notes in the house style. |
 | `cost-realisations` | Core-hour cost (central and cautious) of a batch of SW4 or EMOD3D realisations on Cascade, Mahuika, RCH or MareNostrum 5, conditioned on the flow.cylc; also job shapes, walltimes, request lints and a queue-based campaign duration. |
+| `simulation-workflow` | Start, run, repair and reproduce simulation campaigns generated from `ucgmsim/simulation_workflow_template` (Cylc flow and justfile on Cascade or Mahuika): what to settle first, getting a login node ready (the Cylc monitor included), a runbook for failures, a cookbook of variations, tuning, and tracing a result through its manifest. |
 
 ## Adding a skill
 
