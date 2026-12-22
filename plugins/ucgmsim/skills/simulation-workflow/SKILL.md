@@ -47,7 +47,7 @@ see, so prefer what is written here to a guess.
   check-site SET` tests a login node. `just install SET` starts the run and
   refuses an uncommitted tree.
 
-## Three rules that outrank convenience
+## Four rules that outrank convenience
 
 1. **Ask about monitoring before anything runs.** Campaigns report to the
    Cylc monitor at https://cylc.lispandfound.xyz. If the person has not run
@@ -60,7 +60,13 @@ see, so prefer what is written here to a guess.
    (the cost-realisations skill, if it is available), rupture ids from a
    named build of the database, cluster limits from the person or the
    cluster. If one is missing, stop and say what is needed.
-3. **Say what was validated and what was run.** `just check` passing means
+3. **Always check the compute cost of the realisations, and double-check
+   large events.** Cost every set before it is installed. For large events
+   (about Mw 7.5 and up), don't take the planned shapes as they come: check
+   every task's resources, above all memory and wall clock time, against the
+   size of the rupture as well as the domain. "Large events" in
+   `references/starting-a-campaign.md` says how.
+4. **Say what was validated and what was run.** `just check` passing means
    the flow parses and its job scripts are clean. It does not mean a job has
    run. A report that blurs the two costs someone core-hours.
 

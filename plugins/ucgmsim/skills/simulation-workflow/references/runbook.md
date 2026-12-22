@@ -86,6 +86,14 @@ log (`sacct.txt`, `seff.txt` or `qstat.txt`) says so.
   peak at several times the mean (6-10 GB against 2-3). Jobs killed at
   260 GB finished at 448 GB. Raise `--mem-per-cpu` by broadcast; fix the
   table for the remaining events.
+- **SW4 on a large rupture.** `sw4.log` stops with no error, often just
+  after `Bcast SRF-HDF5`, and `job.out` shows ranks killed by signal 9.
+  `job.err` has the `cgroup/OOM` line only if the first node was the one
+  that ran out. Every rank holds the whole rupture file twice: on Cascade
+  (48 ranks a node) Mw 7.6-8.0 events with a 0.6-2.0 GB `srf.h5` were
+  killed at 140-180 GB a node. Raise the memory a node, not the nodes; see
+  "Large events" in `starting-a-campaign.md`. Fix the table, reinstall, and
+  trigger `size_sw4` with `sw4`: `sw4` alone reuses the old broadcast.
 - **Small tasks on big sources.** For an Mw 8 source, `rupture_to_srf`
   passed 4 GB, `srf_to_hdf5` and `generate_stoch` 8 GB, `hf_sim` 8 GB with
   many stations, and the velocity model 64 GB. Cylc's profiler under-reads

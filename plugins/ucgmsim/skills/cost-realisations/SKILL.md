@@ -137,6 +137,12 @@ will take on the cluster.
   - Memory over-requested, where it is charged.
   - One shape for a batch whose sizes span more than 4x.
   - Jobs that can't fit the machine.
+- **Large events: double-check memory and wall clock time.** plan.py sizes
+  SW4's memory from grid points only, but every rank also holds the whole
+  rupture file twice. For events of about Mw 7.5 and up, add
+  2 x ranks a node x the size of `srf.h5` to each node's memory
+  (`references/method.md` §6), and check each one's walltime against its own
+  cautious wall time. Say in the report which events you raised.
 - **Duration.** P10, P50 and P90 days from first submission to last finish, from a
   Monte Carlo of the queue. It uses waits measured on that machine and a cap on
   concurrent nodes, drawn from past campaigns or set by the flow's queue limit.

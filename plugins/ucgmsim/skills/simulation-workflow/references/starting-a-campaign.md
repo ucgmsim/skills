@@ -99,6 +99,33 @@ measured runs of similar events (each run's `record_sw4` log holds the
 scheduler's accounting), or for someone who can cost the set. Tell them the
 total before anything is installed, and for which site it was fitted.
 
+### Large events
+
+Always double-check the resources of large events (about Mw 7.5 and up)
+before installing, especially memory and wall clock time. Shapes and limits
+that suit moderate crustal events have failed on them.
+
+- **SW4 memory.** Every rank holds the whole rupture file twice while it
+  loads the sources, and the plan's memory counts grid points only. Per
+  node, allow
+
+      440 B x grid points / nodes + 2 x ranks a node x size of srf.h5
+
+  The second term is per node, so more nodes don't reduce it; ask for more
+  memory a node. Before `srf.h5` exists, allow 1.1-3.3 KB a subfault (100
+  subfaults a km2 at 0.1 km spacing). On Cascade SW4 has whole nodes, so a
+  generous request (600 GB of a node's 739) costs nothing, as long as the
+  user's total memory limit still allows the nodes wanted at once.
+- **SW4 wall clock time.** Compare the limit with the cautious wall time of
+  that event, not with the set's typical one.
+- **The other tasks.** Their memory and time limits are fixed in
+  `site/<site>.cylc` and `flow.cylc`, not costed per event. Check
+  `rupture_to_srf`, `srf_to_hdf5`, `generate_stoch` and `hf_sim` against
+  the largest rupture in the set ("Out of memory" in `runbook.md`). If
+  `hf_sim` runs out of time, give it more cores before a longer limit.
+- **Run one of the largest events early**, and compare its measured memory
+  and time with the request before the other large ones start.
+
 ## Before install
 
 `just check`, commit, then on the login node `just check-site <set>` and

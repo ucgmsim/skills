@@ -168,6 +168,16 @@ needs create-e3d-par's 4 x 31 B a point, and a request adds 1.2x. The monitor's
 `max_rss_gb` can't be used for either: on Mahuika it is the batch step only (about
 0.1 GB), and on Cascade it covers one node.
 
+plan.py leaves out the rupture. SW4's `readRuptureHDF5` broadcasts the whole file to
+every rank, which then copies it into source objects, so a node also needs about
+2 x ranks a node x the size of `srf.h5`, however many nodes the job has. This is small
+for moderate events and dominates for large ones: on Cascade (48 ranks a node, Dec 2026)
+three events of Mw 7.6-8.0, with 377,000-927,000 subfaults and a 0.6-2.0 GB `srf.h5`,
+were killed at 140-180 GB a node. Against four running jobs with 233,000-293,000
+subfaults, grid plus 2 copies came within about 5% of the memory used. It is untested
+above that size. `srf.h5` took 1.1-3.3 KB a subfault, so estimate it from the rupture
+area when it does not exist yet. Add this term by hand for large events.
+
 **Shapes.** Nodes for memory first, then enough to finish within the target wall
 time at the cautious cost, up to the per-job limit. The walltime is max(1.25 x
 cautious wall, cautious + 0.5 h), rounded up to 0.5 h.
